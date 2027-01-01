@@ -1,0 +1,180 @@
+macro_command main()
+// MT 输送线角色管理。每 200 毫秒运行一次，权限由本机安全机制授予。
+short ix=0, expected=0, age=0, sel=0, priv=0, id=0, pick=0, result=0, one=1, zero=0, i=0, prev=0, t=0
+bool go=false, quitNow=false, changePw=false, flag=false, off=false, on=true
+int code=0, oldpw=0, newpw=0, actual=0, empty=0
+
+// LW9082 是空闲注销分钟数。LW9222 为系统实际权限，LW571 记录上次权限。
+GetData(t,"Local HMI",LW,9082,1)
+if t<>1 then
+ SetData(one,"Local HMI",LW,9082,1)
+end if
+GetData(priv,"Local HMI",LW,9222,1)
+GetData(prev,"Local HMI",LW,571,1)
+GetData(pick,"Local HMI",LW,570,1)
+GetData(result,"Local HMI",LW,572,1)
+// 切换角色清空上一份密码。
+GetData(sel,"Local HMI",LW,574,1)
+sel=sel+1
+if sel<>pick then
+ pick=sel
+ SetData(empty,"Local HMI",LW,540,1)
+ result=0
+end if
+// 输入缓存保留约 30 秒，权限变化时提前清空。
+GetData(age,"Local HMI",LW,579,1)
+GetData(code,"Local HMI",LW,540,1)
+GetData(oldpw,"Local HMI",LW,542,1)
+GetData(newpw,"Local HMI",LW,544,1)
+if code<>0 or oldpw<>0 or newpw<>0 then
+ age=age+1
+else
+ age=0
+end if
+if age>=150 or priv<>prev then
+ age=0
+ SetData(empty,"Local HMI",LW,540,1)
+ SetData(empty,"Local HMI",LW,542,1)
+ SetData(empty,"Local HMI",LW,544,1)
+end if
+GetData(go,"Local HMI",LB,510,1)
+GetData(quitNow,"Local HMI",LB,511,1)
+GetData(changePw,"Local HMI",LB,513,1)
+
+// 退出优先。切换期间取消同一周期的改密请求，清掉上次输入。
+if quitNow then
+ SetData(off,"Local HMI",LB,511,1)
+ SetData(on,"Local HMI",LB,9050,1)
+ SetData(empty,"Local HMI",LW,540,1)
+ result=9
+end if
+if go or quitNow then
+ SetData(off,"Local HMI",LB,510,1)
+ SetData(off,"Local HMI",LB,513,1)
+ changePw=false
+ SetData(empty,"Local HMI",LW,542,1)
+ SetData(empty,"Local HMI",LW,544,1)
+end if
+// 原生密码键盘按确认后才写入完整数值，不扫描各数字按键。
+if go and not quitNow then
+ GetData(code,"Local HMI",LW,540,1)
+ SetData(empty,"Local HMI",LW,540,1)
+ result=3
+ if pick>=1 and pick<=3 and code>=1000 and code<=9999 then
+  result=10
+  SetData(result,"Local HMI",LW,572,1)
+  // 权限位组合分别为 A、AB、ABC，必须与本次选择一致。
+  expected=1
+  if pick==2 then
+   expected=3
+  end if
+  if pick==3 then
+   expected=7
+  end if
+  SetData(on,"Local HMI",LB,9050,1)
+  // 先注销旧角色，轮询系统确认注销结束，最多等待 1.5 秒。
+  result=11
+  for i=1 to 30
+   DELAY(50)
+   GetData(priv,"Local HMI",LW,9222,1)
+   GetData(flag,"Local HMI",LB,9050,1)
+   if priv==0 and not flag then
+    break
+   end if
+  next i
+  GetData(sel,"Local HMI",LW,574,1)
+  if sel+1<>pick then
+   result=12
+  else
+   if priv==0 and not flag then
+    // 列表序号从零开始，系统角色编号从一开始。
+    SetData(pick,"Local HMI",LW,9219,1)
+    GetData(t,"Local HMI",LW,9219,1)
+    if t==pick then
+     SetData(code,"Local HMI",LW,9220,1)
+     // 最多等待两秒，收到系统权限立即结束等待。
+     for i=1 to 40
+      DELAY(50)
+      GetData(priv,"Local HMI",LW,9222,1)
+      if priv<>0 then
+       break
+      end if
+     next i
+     GetData(sel,"Local HMI",LW,574,1)
+     if sel+1<>pick then
+      result=12
+     else
+      if priv==expected then
+       result=1
+      else
+       if priv==0 then
+        // 仅用于区分密码错误和超时，不能据此授予权限。
+        ix=9500+(pick-1)*2
+        GetData(actual,"Local HMI",LW,ix,1)
+        if actual<>code then
+         result=2
+        end if
+       end if
+      end if
+     end if
+    end if
+   end if
+  end if
+  if result<>1 then
+   SetData(on,"Local HMI",LB,9050,1)
+  end if
+  SetData(off,"Local HMI",LB,510,1)
+  SetData(empty,"Local HMI",LW,540,1)
+ end if
+end if
+
+// 从实际权限生成中文角色状态，0=未登录，1=操作员，2=技术员，3=管理员。
+GetData(priv,"Local HMI",LW,9222,1)
+if priv==1 then
+ id=1
+end if
+if priv==3 then
+ id=2
+end if
+if priv==7 then
+ id=3
+end if
+if prev<>0 and id==0 and not go then
+ result=9
+end if
+SetData(id,"Local HMI",LW,580,1)
+
+// 改密只针对当前登录角色，和下拉框选项无关。每个密码占两个字。
+if changePw then
+ SetData(off,"Local HMI",LB,513,1)
+ GetData(oldpw,"Local HMI",LW,542,1)
+ GetData(newpw,"Local HMI",LW,544,1)
+ SetData(empty,"Local HMI",LW,542,1)
+ SetData(empty,"Local HMI",LW,544,1)
+ result=4
+ if id>0 then
+  ix=9500+(id-1)*2
+  GetData(actual,"Local HMI",LW,ix,1)
+  if actual==oldpw then
+   result=7
+   if newpw>=1000 and newpw<=9999 then
+    // 连续改密时先复位更新位，再写入本角色的新值，最后给系统一次独立的更新脉冲。
+    // LW 密码表写入后可立即读到新值，实际登录仍以系统验证与权限为准。
+    SetData(off,"Local HMI",LB,9061,1)
+    DELAY(200)
+    SetData(newpw,"Local HMI",LW,ix,1)
+    DELAY(100)
+    SetData(on,"Local HMI",LB,9061,1)
+    DELAY(300)
+    SetData(off,"Local HMI",LB,9061,1)
+    result=8
+   end if
+  end if
+ end if
+end if
+// 保存本次状态，LW572 对应弹窗底部的提示文字。
+SetData(pick,"Local HMI",LW,570,1)
+SetData(priv,"Local HMI",LW,571,1)
+SetData(result,"Local HMI",LW,572,1)
+SetData(age,"Local HMI",LW,579,1)
+end macro_command

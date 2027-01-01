@@ -1,0 +1,10 @@
+{
+ "id":"mt_role_login","version":"1.0.1","editor":"EasyBuilder Pro V6.10.02.421s",
+ "model":"MT8102iE / MT8106iE / MT8106iE (V2)","canvas":[1024,600],
+ "project":"Login.emtp","macro":"Session.txt","period_ms":200,"idle_minutes":1,
+ "windows":{"demo":[10,11,12,13],"login":16,"change_password":17,"password_keypad":51},
+ "roles":[{"id":1,"label":"操作员","classes":"A"},{"id":2,"label":"技术员","classes":"AB"},{"id":3,"label":"管理员","classes":"ABC"}],
+ "local_reserved":["LB510","LB511","LB513","LW540-LW545","LW570-LW572","LW574","LW579","LW580"],
+ "system":["LB9050","LB9061","LW9082","LW9219-LW9222","LW9500-LW9505"],
+ "mode":"new_project_only"
+}

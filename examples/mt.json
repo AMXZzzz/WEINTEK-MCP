@@ -1,0 +1,22 @@
+{
+  "schema": "weintek-mcp/mt-pages/1", "canvas": [1024,600],
+  "pages": [
+    {"id":10,"title":"温度总览","objects":[
+      {"type":"rect","x":0,"y":0,"w":1024,"h":600,"fillColor":"#F4F8FA","borderColor":"#F4F8FA"},
+      {"type":"rect","x":0,"y":0,"w":1024,"h":88,"fillColor":"#123844","borderColor":"#123844"},
+      {"type":"text","x":44,"y":22,"w":600,"h":54,"text":"温度总览","font":"黑体","fontSize":26,"textColor":"#FFFFFF"},
+      {"type":"text","x":52,"y":154,"w":325,"h":56,"text":"当前温度  /  °C","fontSize":20,"textColor":"#123844"},
+      {"type":"numeric","x":420,"y":146,"w":412,"h":76,"device":"Local HMI","addrType":"LW","address":"401","digits":5,"decimals":1,"readOnly":true,"fontSize":30,"textColor":"#075E64"},
+      {"type":"text","x":52,"y":272,"w":325,"h":56,"text":"加热状态","fontSize":20},
+      {"type":"bit_lamp","x":420,"y":264,"w":260,"h":76,"device":"Local HMI","addrType":"LB","address":"111","text":"停止","text1":"加热"},
+      {"type":"func_key","x":670,"y":462,"w":305,"h":80,"text":"参数设置","targetWindow":20,"funcMode":"change"}
+    ]},
+    {"id":20,"title":"参数设置","objects":[
+      {"type":"text","x":44,"y":22,"w":600,"h":54,"text":"参数设置","fontSize":26},
+      {"type":"text","x":52,"y":154,"w":320,"h":56,"text":"设定温度  /  °C","fontSize":20},
+      {"type":"numeric","x":420,"y":146,"w":412,"h":76,"device":"Local HMI","addrType":"LW","address":"301","readOnly":false,"devMin":0,"devMax":250,"digits":5,"decimals":0},
+      {"type":"set_bit","x":420,"y":264,"w":260,"h":76,"device":"Local HMI","addrType":"LB","address":"101","text":"本机点动","switchMode":"momentary"},
+      {"type":"func_key","x":670,"y":462,"w":305,"h":80,"text":"温度总览","targetWindow":10,"funcMode":"change"}
+    ]}
+  ]
+}

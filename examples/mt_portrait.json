@@ -1,0 +1,44 @@
+{
+  "schema": "weintek-mcp/mt-pages/1",
+  "canvas": [480, 800],
+  "pages": [
+    {"id":10,"title":"输送线总览","objects":[
+      {"type":"rect","x":0,"y":0,"w":480,"h":800,"fillColor":"#E8F0F4","borderColor":"#E8F0F4"},
+      {"type":"rect","x":0,"y":0,"w":480,"h":100,"fillColor":"#14354A","borderColor":"#14354A"},
+      {"type":"rect","x":22,"y":32,"w":6,"h":36,"fillColor":"#43CFB8","borderColor":"#43CFB8"},
+      {"type":"text","x":36,"y":20,"w":206,"h":60,"text":"输送线总览","font":"黑体","fontSize":24,"textColor":"#FFFFFF"},
+      {"type":"text","x":340,"y":26,"w":128,"h":48,"text":"本机模拟","fontSize":17,"textColor":"#BCDEED"},
+      {"type":"rect","x":20,"y":126,"w":440,"h":232,"fillColor":"#FFFFFF","borderColor":"#FFFFFF"},
+      {"type":"text","x":40,"y":149,"w":400,"h":49,"text":"设定速度  /  m/min","fontSize":19,"textColor":"#426178","align":"center"},
+      {"type":"numeric","x":195,"y":232,"w":174,"h":66,"device":"Local HMI","addrType":"LW","address":"301","digits":3,"decimals":0,"readOnly":true,"fontSize":36,"textColor":"#00786D"},
+      {"type":"rect","x":20,"y":384,"w":440,"h":218,"fillColor":"#FFFFFF","borderColor":"#FFFFFF"},
+      {"type":"text","x":40,"y":409,"w":400,"h":50,"text":"点动指示","fontSize":19,"textColor":"#426178","align":"center"},
+      {"type":"rect","x":100,"y":469,"w":280,"h":84,"fillColor":"#E8F0F4","borderColor":"#E8F0F4"},
+      {"type":"bit_lamp","x":202,"y":489,"w":106,"h":51,"device":"Local HMI","addrType":"LB","address":"101","text":"停止","text1":"点动中","fontSize":20},
+      {"type":"text","x":24,"y":617,"w":432,"h":46,"text":"仅使用本机寄存器","fontSize":16,"textColor":"#426178","align":"center"},
+      {"type":"rect","x":20,"y":682,"w":440,"h":88,"fillColor":"#00786D","borderColor":"#00786D"},
+      {"type":"func_key","x":20,"y":682,"w":440,"h":88,"text":"手动操作","targetWindow":11,"funcMode":"change","fontSize":22,"align":"center","textColor":"#FFFFFF","hideButtonImage":true}
+    ]},
+    {"id":11,"title":"手动操作","objects":[
+      {"type":"rect","x":0,"y":0,"w":480,"h":800,"fillColor":"#E8F0F4","borderColor":"#E8F0F4"},
+      {"type":"rect","x":0,"y":0,"w":480,"h":100,"fillColor":"#14354A","borderColor":"#14354A"},
+      {"type":"rect","x":22,"y":32,"w":6,"h":36,"fillColor":"#43CFB8","borderColor":"#43CFB8"},
+      {"type":"text","x":36,"y":20,"w":206,"h":60,"text":"手动操作","font":"黑体","fontSize":24,"textColor":"#FFFFFF"},
+      {"type":"text","x":340,"y":26,"w":128,"h":48,"text":"本机模拟","fontSize":17,"textColor":"#BCDEED"},
+      {"type":"rect","x":20,"y":126,"w":440,"h":232,"fillColor":"#FFFFFF","borderColor":"#FFFFFF"},
+      {"type":"text","x":40,"y":149,"w":400,"h":49,"text":"点击输入速度  /  0–250 m/min","fontSize":18,"textColor":"#426178","align":"center"},
+      {"type":"rect","x":66,"y":209,"w":348,"h":100,"fillColor":"#E6F4F4","borderColor":"#E6F4F4"},
+      {"type":"numeric","x":152,"y":227,"w":176,"h":64,"device":"Local HMI","addrType":"LW","address":"301","digits":5,"decimals":0,"readOnly":false,"devMin":0,"devMax":250,"fontSize":32,"textColor":"#075E64"},
+      {"type":"rect","x":20,"y":384,"w":440,"h":218,"fillColor":"#FFFFFF","borderColor":"#FFFFFF"},
+      {"type":"rect","x":52,"y":465,"w":178,"h":84,"fillColor":"#00786D","borderColor":"#00786D"},
+      {"type":"text","x":52,"y":465,"w":178,"h":84,"text":"按住点动","textColor":"#FFFFFF","fontSize":17,"align":"center"},
+      {"type":"set_bit","x":52,"y":465,"w":178,"h":84,"device":"Local HMI","addrType":"LB","address":"101","text":"按住点动","text1":"按住点动","switchMode":"momentary","fontSize":17,"textColor":"#00786D"},
+      {"type":"rect","x":250,"y":465,"w":178,"h":84,"fillColor":"#E8F0F4","borderColor":"#E8F0F4"},
+      {"type":"bit_lamp","x":301,"y":485,"w":106,"h":51,"device":"Local HMI","addrType":"LB","address":"101","text":"停止","text1":"点动中","fontSize":17},
+      {"type":"text","x":40,"y":400,"w":400,"h":46,"text":"手动测试","fontSize":19,"textColor":"#426178","align":"center"},
+      {"type":"text","x":24,"y":617,"w":432,"h":46,"text":"返回总览可查看新的设定值","fontSize":16,"textColor":"#426178","align":"center"},
+      {"type":"rect","x":20,"y":682,"w":440,"h":88,"fillColor":"#14354A","borderColor":"#14354A"},
+      {"type":"func_key","x":20,"y":682,"w":440,"h":88,"text":"返回总览","targetWindow":10,"funcMode":"change","fontSize":22,"align":"center","textColor":"#FFFFFF","hideButtonImage":true}
+    ]}
+  ]
+}
